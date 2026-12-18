@@ -11,7 +11,7 @@ function fmt(n: number, decimals = 2): string {
 }
 
 function texNum(n: number, decimals = 2): string {
-  return fmt(n, decimals).replace(/\./g, '\\,').replace(',', '{,}')
+  return fmt(n, decimals).replace(',', '{,}').replace(/\./g, '\\,')
 }
 
 function texSci(n: number): string {
@@ -23,7 +23,7 @@ function texSci(n: number): string {
 }
 
 export function ExposureAreaCalc() {
-  const [city, setCity] = useState('Campinas')
+  const [city, setCity] = useState('Campinas/SP')
   const [ng, setNg] = useState(18)
   const [L, setL] = useState(40)
   const [W, setW] = useState(25)
@@ -242,12 +242,12 @@ export function ExposureAreaCalc() {
 
         {/* Step-by-step KaTeX Output */}
         <div className="space-y-3 lg:col-span-7">
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2.5">
             {[
-              { label: 'ND (direta)', val: `${fmt(res.nd, 4)} /ano`, sub: `AD = ${fmt(res.ad, 1)} m²` },
-              { label: 'NM (próxima)', val: `${fmt(res.nm, 3)} /ano`, sub: `AM = ${fmt(res.am, 0)} m²` },
-              { label: 'NL (na linha)', val: `${fmt(res.nl, 4)} /ano`, sub: `AL = ${fmt(res.al, 0)} m²` },
-              { label: 'NI (próx. linha)', val: `${fmt(res.ni, 3)} /ano`, sub: `AI = ${fmt(res.ai, 0)} m²` },
+              { label: 'ND (descarga direta)', val: fmt(res.nd, 4), unit: '/ano', sub: `AD = ${fmt(res.ad, 1)} m²` },
+              { label: 'NM (próx. estrutura)', val: fmt(res.nm, 3), unit: '/ano', sub: `AM = ${fmt(res.am, 0)} m²` },
+              { label: 'NL (direta na linha)', val: fmt(res.nl, 4), unit: '/ano', sub: `AL = ${fmt(res.al, 0)} m²` },
+              { label: 'NI (próxima à linha)', val: fmt(res.ni, 3), unit: '/ano', sub: `AI = ${fmt(res.ai, 0)} m²` },
             ].map((card) => (
               <div
                 key={card.label}
@@ -256,10 +256,13 @@ export function ExposureAreaCalc() {
                 <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   {card.label}
                 </div>
-                <div className="mt-0.5 font-mono text-sm font-bold text-slate-900 dark:text-white">
-                  {card.val}
+                <div className="mt-0.5 flex items-baseline gap-1 font-mono text-base font-bold whitespace-nowrap tabular-nums text-slate-900 dark:text-white">
+                  <span>{card.val}</span>
+                  <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                    {card.unit}
+                  </span>
                 </div>
-                <div className="mt-0.5 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                <div className="mt-0.5 font-mono text-[11px] whitespace-nowrap text-slate-500 dark:text-slate-400">
                   {card.sub}
                 </div>
               </div>
@@ -267,16 +270,17 @@ export function ExposureAreaCalc() {
           </div>
 
           <div className="rounded-xl border border-slate-200/90 bg-slate-50/60 p-3.5 text-xs dark:border-slate-800 dark:bg-slate-950/50">
-            <div className="mb-1 font-semibold text-slate-700 dark:text-slate-200">
+            <div className="mb-1.5 font-semibold text-slate-700 dark:text-slate-200">
               Memória preenchida passo a passo:
             </div>
             <Katex
               block
-              className="!my-2 !border-0 !bg-transparent !p-0"
+              className="!my-1 !border-0 !bg-transparent !p-0 text-[0.86rem]"
               tex={`\\begin{aligned}
 A_D &= ${texNum(res.safeL, 1)} \\cdot ${texNum(res.safeW, 1)} + 2(3 \\cdot ${texNum(res.safeH, 1)})(${texNum(res.safeL, 1)} + ${texNum(res.safeW, 1)}) + \\pi(3 \\cdot ${texNum(res.safeH, 1)})^2 = ${texNum(res.ad, 2)}\\ \\text{m}^2 \\\\[4pt]
 N_D &= ${texNum(res.safeNg, 1)} \\cdot ${texNum(res.ad, 2)} \\cdot ${texNum(cd, 2)} \\cdot 10^{-6} = ${texSci(res.nd)}\\ \\text{eventos/ano} \\\\[4pt]
-A_M &= 2 \\cdot 500(${texNum(res.safeL, 1)} + ${texNum(res.safeW, 1)}) + \\pi \\cdot 500^2 = ${texNum(res.am, 1)}\\ \\text{m}^2 \\implies N_M = ${texSci(res.nm)}\\ \\text{eventos/ano} \\\\[4pt]
+A_M &= 2 \\cdot 500(${texNum(res.safeL, 1)} + ${texNum(res.safeW, 1)}) + \\pi \\cdot 500^2 = ${texNum(res.am, 1)}\\ \\text{m}^2 \\\\[4pt]
+N_M &= ${texNum(res.safeNg, 1)} \\cdot ${texNum(res.am, 1)} \\cdot 10^{-6} = ${texSci(res.nm)}\\ \\text{eventos/ano} \\\\[4pt]
 N_L &= ${texNum(res.safeNg, 1)} \\cdot (40 \\cdot ${texNum(res.safeLl, 0)}) \\cdot ${texNum(ci, 2)} \\cdot ${texNum(ce, 2)} \\cdot ${texNum(ct, 1)} \\cdot 10^{-6} = ${texSci(res.nl)}\\ \\text{eventos/ano} \\\\[4pt]
 N_I &= ${texNum(res.safeNg, 1)} \\cdot (4\\,000 \\cdot ${texNum(res.safeLl, 0)}) \\cdot ${texNum(ci, 2)} \\cdot ${texNum(ce, 2)} \\cdot ${texNum(ct, 1)} \\cdot 10^{-6} = ${texSci(res.ni)}\\ \\text{eventos/ano}
 \\end{aligned}`}

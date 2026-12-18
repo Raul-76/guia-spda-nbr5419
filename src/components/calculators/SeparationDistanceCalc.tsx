@@ -25,21 +25,21 @@ export function SeparationDistanceCalc() {
     const safeN = Math.max(1, Math.round(nDesc))
 
     let kc = kcSimple as number
-    let kcExplain = `k_c = ${tn(kc, 2)}\\ \\text{(Tabela 13 — método simplificado)}`
+    let kcExplain = `k_c &= ${tn(kc, 2)}\\ \\text{(Tabela 13 — método simplificado)}`
 
     if (mode === 'detailed') {
       if (safeN === 1) {
         kc = 1
-        kcExplain = `k_c = 1{,}00\\ \\text{(Anexo C, } n=1\\text{)}`
+        kcExplain = `k_c &= 1{,}00\\ \\text{(Anexo C, } n=1\\text{)}`
       } else if (safeN === 2) {
         kc = (safeH + safeC) / (2 * safeH + safeC)
-        kcExplain = `k_c = \\frac{h + c}{2h + c} = \\frac{${tn(safeH, 1)} + ${tn(safeC, 1)}}{2(${tn(safeH, 1)}) + ${tn(safeC, 1)}} = ${tn(kc, 3)}`
+        kcExplain = `k_c &= \\frac{h + c}{2h + c} = \\frac{${tn(safeH, 1)} + ${tn(safeC, 1)}}{2(${tn(safeH, 1)}) + ${tn(safeC, 1)}} = ${tn(kc, 3)}`
       } else if (safeN === 3) {
         kc = (safeH + safeC) / (3 * safeH + safeC)
-        kcExplain = `k_c = \\frac{h + c}{3h + c} = \\frac{${tn(safeH, 1)} + ${tn(safeC, 1)}}{3(${tn(safeH, 1)}) + ${tn(safeC, 1)}} = ${tn(kc, 3)}`
+        kcExplain = `k_c &= \\frac{h + c}{3h + c} = \\frac{${tn(safeH, 1)} + ${tn(safeC, 1)}}{3(${tn(safeH, 1)}) + ${tn(safeC, 1)}} = ${tn(kc, 3)}`
       } else {
         kc = 1 / (2 * safeN) + 0.1 + 0.2 * Math.cbrt(safeC / safeH)
-        kcExplain = `k_c = \\frac{1}{2\\cdot ${safeN}} + 0{,}1 + 0{,}2\\sqrt[3]{\\frac{${tn(safeC, 1)}}{${tn(safeH, 1)}}} = ${tn(kc, 3)}\\ \\text{(Fig. C.7)}`
+        kcExplain = `k_c &= \\frac{1}{2\\cdot ${safeN}} + 0{,}1 + 0{,}2\\sqrt[3]{\\frac{${tn(safeC, 1)}}{${tn(safeH, 1)}}} = ${tn(kc, 3)}\\ \\text{(Fig. C.7)}`
       }
     }
 
@@ -246,7 +246,7 @@ export function SeparationDistanceCalc() {
               block
               className="!my-1 !border-0 !bg-transparent !p-0"
               tex={`\\begin{aligned}
-& ${calc.kcExplain} \\\\[4pt]
+${calc.kcExplain} \\\\[4pt]
 s &= \\frac{k_i}{k_m} \\cdot k_c \\cdot l = \\frac{${tn(calc.ki, 2)}}{${tn(km, 1)}} \\cdot ${tn(calc.kc, 3)} \\cdot ${tn(calc.safeL, 2)} = ${tn(calc.s, 3)}\\ \\text{m}
 \\end{aligned}`}
             />

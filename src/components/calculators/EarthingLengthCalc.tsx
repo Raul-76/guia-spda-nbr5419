@@ -15,23 +15,23 @@ export function EarthingLengthCalc() {
     const safeRho = Math.max(10, rho)
     const safeArea = Math.max(1, area)
     let l1 = 5
-    let formulaTex = 'l_1 = 5{,}00\\ \\text{m} \\quad (\\text{constante para NP III e IV})'
+    let formulaTex = 'l_1 &= 5{,}00\\ \\text{m} \\quad (\\text{constante para NP III e IV})'
 
     if (np === 'I') {
       if (safeRho <= 500) {
         l1 = 5
-        formulaTex = `\\rho = ${tnum(safeRho, 0)} \\le 500\\ \\Omega\\cdot\\text{m} \\implies l_1 = 5{,}00\\ \\text{m}`
+        formulaTex = `l_1 &= 5{,}00\\ \\text{m} \\quad (\\rho = ${tnum(safeRho, 0)} \\le 500\\ \\Omega\\cdot\\text{m})`
       } else {
         l1 = 0.03 * safeRho - 10
-        formulaTex = `l_1 = 0{,}03 \\cdot ${tnum(safeRho, 0)} - 10 = ${tnum(l1, 2)}\\ \\text{m} \\quad (\\text{Eq. 1a})`
+        formulaTex = `l_1 &= 0{,}03 \\cdot ${tnum(safeRho, 0)} - 10 = ${tnum(l1, 2)}\\ \\text{m} \\quad (\\text{Eq. 1a})`
       }
     } else if (np === 'II') {
       if (safeRho <= 800) {
         l1 = 5
-        formulaTex = `\\rho = ${tnum(safeRho, 0)} \\le 800\\ \\Omega\\cdot\\text{m} \\implies l_1 = 5{,}00\\ \\text{m}`
+        formulaTex = `l_1 &= 5{,}00\\ \\text{m} \\quad (\\rho = ${tnum(safeRho, 0)} \\le 800\\ \\Omega\\cdot\\text{m})`
       } else {
         l1 = 0.02 * safeRho - 11
-        formulaTex = `l_1 = 0{,}02 \\cdot ${tnum(safeRho, 0)} - 11 = ${tnum(l1, 2)}\\ \\text{m} \\quad (\\text{Eq. 1b})`
+        formulaTex = `l_1 &= 0{,}02 \\cdot ${tnum(safeRho, 0)} - 11 = ${tnum(l1, 2)}\\ \\text{m} \\quad (\\text{Eq. 1b})`
       }
     }
 
@@ -138,7 +138,7 @@ export function EarthingLengthCalc() {
               block
               className="!my-1 !border-0 !bg-transparent !p-0"
               tex={`\\begin{aligned}
-& ${calc.formulaTex} \\\\[4pt]
+${calc.formulaTex} \\\\[4pt]
 r_e &= \\sqrt{\\frac{A}{\\pi}} = \\sqrt{\\frac{${tnum(calc.safeArea, 1)}}{\\pi}} = ${tnum(calc.re, 2)}\\ \\text{m} ${
                 calc.ok
                   ? `\\ge ${tnum(calc.l1, 2)}\\ \\text{m} \\quad (\\text{OK — Eq. 1})`

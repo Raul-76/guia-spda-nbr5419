@@ -10,6 +10,8 @@ import { Module1Fundamentals } from './modules/Module1Fundamentals'
 import { Module2RiskAnalysis } from './modules/Module2RiskAnalysis'
 import { Module3DesignMps } from './modules/Module3DesignMps'
 import { Module4Memorial } from './modules/Module4Memorial'
+import { Module5Captores } from './modules/Module5Captores'
+import { Module6Dps } from './modules/Module6Dps'
 
 export default function App() {
   const [dark, setDark] = useState<boolean>(() => {
@@ -141,6 +143,8 @@ export default function App() {
             {activeModule === 'modulo-2' && <Module2RiskAnalysis />}
             {activeModule === 'modulo-3' && <Module3DesignMps />}
             {activeModule === 'modulo-4' && <Module4Memorial />}
+            {activeModule === 'modulo-5' && <Module5Captores />}
+            {activeModule === 'modulo-6' && <Module6Dps />}
 
             <PrevNextNav
               activeModule={activeModule}

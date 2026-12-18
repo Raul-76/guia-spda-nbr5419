@@ -1,4 +1,11 @@
-export type ModuleId = 'inicio' | 'modulo-1' | 'modulo-2' | 'modulo-3' | 'modulo-4'
+export type ModuleId =
+  | 'inicio'
+  | 'modulo-1'
+  | 'modulo-2'
+  | 'modulo-3'
+  | 'modulo-4'
+  | 'modulo-5'
+  | 'modulo-6'
 
 export interface SectionItem {
   id: string
@@ -123,6 +130,42 @@ export const MODULES: ModuleConfig[] = [
       { id: 'exemplo-dimensionamento', title: 'Etapa 4 — Dimensionamento físico, distância s e DPS', level: 3 },
       { id: 'template-memorial', title: 'Modelo / template copiável de Memorial de Cálculo', level: 2 },
       { id: 'checklist-revisao', title: 'Checklist interativo de revisão antes da emissão', level: 2 },
+    ],
+  },
+  {
+    id: 'modulo-5',
+    code: '05',
+    title: 'Módulo 5 — Guia Completo de Captores',
+    shortTitle: 'Captores (Guia Completo)',
+    normRef: 'NBR 5419-3:2026 (5.3 e Anexo A)',
+    description:
+      'Seção dedicada aos captores naturais e não naturais: mastros, cabos suspensos, malhas, regra das dimensões físicas reais (CNEN / sem ESE), Figura 1, calculadora de ângulo α e flecha da esfera rolante, descargas laterais > 60 m e coberturas combustíveis.',
+    sections: [
+      { id: 'cap-tipos', title: 'Tipos de captores e dimensões físicas reais (sem ESE / CNEN)', level: 2 },
+      { id: 'cap-metodos-detalhe', title: 'Posicionamento pelos 3 métodos (Tab. 2, Fig. 1 e Anexo A)', level: 2 },
+      { id: 'calc-captores', title: 'Calculadora interativa: Ângulo α e Flecha da Esfera Rolante', level: 3 },
+      { id: 'cap-laterais', title: 'Captação contra descargas laterais (H > 60 m)', level: 2 },
+      { id: 'cap-construcao-combustiveis', title: 'Instalação sobre coberturas e materiais combustíveis', level: 2 },
+      { id: 'cap-naturais', title: 'Captores naturais (telhas, estruturas e concreto protendido)', level: 2 },
+      { id: 'cap-materiais-dimensoes', title: 'Seções mínimas, materiais e fixação (Tabela 7)', level: 2 },
+    ],
+  },
+  {
+    id: 'modulo-6',
+    code: '06',
+    title: 'Módulo 6 — Guia Completo de DPS',
+    shortTitle: 'DPS (Guia Completo)',
+    normRef: 'NBR 5419-4:2026 (Seção 7, Anexos C e D)',
+    description:
+      'Seção dedicada aos Dispositivos de Proteção contra Surtos (DPS): tecnologias (MOV, centelhador, combinado, duas portas), Classes I, II e III, parâmetros nominais, divisão 50%/50%, instalação e ΔU (Fig. C.1), coordenação (C.2.1.9), linhas de sinal e fotovoltaico CC.',
+    sections: [
+      { id: 'dps-fundamentos', title: 'Tecnologias internas de DPS (MOV, Centelhador, 1P/2P)', level: 2 },
+      { id: 'dps-classes', title: 'Classes I, II e III, normas de ensaio e seções mínimas', level: 2 },
+      { id: 'dps-parametros', title: 'Parâmetros nominais (Iimp, In, Imáx, UC, TOV, UP, UP/F)', level: 2 },
+      { id: 'dps-selecao-corrente', title: 'Dimensionamento de corrente (divisão 50%/50% e Tab. E.1–E.2)', level: 2 },
+      { id: 'dps-instalacao-coordenacao', title: 'Instalação, queda ΔU, OCPD e coordenação (Anexo C)', level: 2 },
+      { id: 'dps-sinal-fv', title: 'DPS para linhas de sinal/ETI e sistemas fotovoltaicos CC', level: 2 },
+      { id: 'dps-calc-interativa', title: 'Calculadora interativa: Coordenação de tensão de DPS', level: 3 },
     ],
   },
 ]
@@ -388,5 +431,45 @@ export const SEARCH_INDEX: SearchEntry[] = [
     keywords: ['exemplo', 'numérico', 'galpão', 'Campinas', '40 m', '25 m', '10 m', 'NP III', 'R1', 'F', 'memória de cálculo'],
     snippet: 'Cálculo auditado passo a passo: risco inicial, NP III + DPS, malha, descidas, anel, distância s e DPS.',
     normRef: 'NBR 5419:2026 (Partes 1 a 4)',
+  },
+
+  // Módulo 5 — Guia Completo de Captores
+  {
+    id: 's-captores-guia',
+    moduleId: 'modulo-5',
+    sectionId: 'cap-tipos',
+    title: 'Guia Completo de Captores: mastros, cabos suspensos, malhas, CNEN e sem ESE',
+    keywords: ['captores', 'mastro', 'minicaptor', 'Franklin', 'cabo suspenso', 'malha', 'ESE', 'PDC', 'radioativo', 'CNEN', 'dimensões físicas reais', 'NBR 6123'],
+    snippet: 'Tipos de captores (5.3.1), proibição de radioativos (CNEN 04/1989) e invalidade de raios fictícios (ESE/PDC).',
+    normRef: 'NBR 5419-3:2026, Seção 5.3.1 e Anexo A',
+  },
+  {
+    id: 's-captores-calc-fig1',
+    moduleId: 'modulo-5',
+    sectionId: 'calc-captores',
+    title: 'Calculadora de Captores: Ângulo α (Figura 1) e Flecha da Esfera Rolante (p)',
+    keywords: ['Figura 1', 'ângulo de proteção', 'alfa', 'flecha', 'penetração', 'esfera rolante', 'cone', 'calculadora captores', 'cobertura combustível', '0,10 m', '0,15 m'],
+    snippet: 'Tabela da Figura 1 (2 m a 60 m), cálculo de raio do cone r = h1·tan(α), flecha p da esfera e afastamentos em coberturas combustíveis.',
+    normRef: 'NBR 5419-3:2026, Seção 5.3.2, Fig. 1 e Anexo A',
+  },
+
+  // Módulo 6 — Guia Completo de DPS
+  {
+    id: 's-dps-guia',
+    moduleId: 'modulo-6',
+    sectionId: 'dps-fundamentos',
+    title: 'Guia Completo de DPS: MOV, Centelhador, Classes I/II/III, Divisão 50%/50% e TOV',
+    keywords: ['DPS', 'varistor', 'MOV', 'centelhador', 'combinado', 'duas portas', 'multifunção', 'Classe I', 'Classe II', 'Classe III', 'TOV', '25 kA', '8,3 kA', 'CT1', 'TN', 'TT'],
+    snippet: 'Tecnologias internas (D.6), comparativo de Classes I–III, parâmetros nominais e dimensionamento de corrente (Anexo D).',
+    normRef: 'NBR 5419-1 (D.6, Anexo E) e NBR 5419-4:2026 (Seção 7, Anexos C–D)',
+  },
+  {
+    id: 's-dps-instalacao-fv',
+    moduleId: 'modulo-6',
+    sectionId: 'dps-instalacao-coordenacao',
+    title: 'Instalação de DPS (Fig. C.1, ΔU, fusível), C.2.2 (duas portas), Sinal e Fotovoltaico CC',
+    keywords: ['Figura C.1', 'DP1', 'DP2', 'fusível', 'disjuntor', 'OCPD', 'reflexão', '10 m', 'C.2.1.9', 'C.2.2', 'fotovoltaico', 'FV', '61643-31', '61643-32', '61643-21', '5410'],
+    snippet: 'Diagrama completo em cascata ZPR 0A→3, circuito de queda ΔU, proteção de retaguarda, sinal ETI e DPS fotovoltaico CC.',
+    normRef: 'NBR 5419-4:2026, Seção 7.2 e Anexo C (Normativo)',
   },
 ]

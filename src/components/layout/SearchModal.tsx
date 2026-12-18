@@ -27,6 +27,8 @@ export function SearchModal({ open, onClose, onSelectResult }: SearchModalProps)
       'modulo-2': 'Módulo 2',
       'modulo-3': 'Módulo 3',
       'modulo-4': 'Módulo 4',
+      'modulo-5': 'Módulo 5 · Captores',
+      'modulo-6': 'Módulo 6 · DPS',
     }
     for (const m of MODULES) {
       map[m.id] = `${m.code} · ${m.shortTitle}`
