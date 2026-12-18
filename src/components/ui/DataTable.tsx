@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 
 interface DataTableProps {
+  id?: string
   title?: string
   normRef: string
   headers: ReactNode[]
@@ -10,6 +11,7 @@ interface DataTableProps {
 }
 
 export function DataTable({
+  id,
   title,
   normRef,
   headers,
@@ -18,7 +20,10 @@ export function DataTable({
   compact = false,
 }: DataTableProps) {
   return (
-    <figure className="my-6 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900/50">
+    <figure
+      id={id}
+      className="my-6 scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900/50"
+    >
       {(title || normRef) && (
         <figcaption className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50/90 px-4 py-2.5 dark:border-slate-800 dark:bg-slate-900">
           {title && (
